@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react'
 import TickedCard from './components/TickedCard/TickedCard'
 import Search from './components/Search/Search';
 import DataPicker from './components/DataPicker/DataPicker';
+import Loader from './components/Loader/Loader'; 
 import styles from './App.module.css';
+
 
 function App() {
   const [tickets, setTickets] = useState([]); 
@@ -13,6 +15,7 @@ function App() {
 
   useEffect(()=>{
     const fetchData = async () => {
+    setLodading(true);  
     const proxy = 'https://cors-anywhere.herokuapp.com/';
     const apiUrl = `https://api.travelpayouts.com/v2/prices/latest?origin=${origin}&destination=${destination}&token=c4c4803704e456e75677a1714b230275`;
     
@@ -54,7 +57,9 @@ function App() {
           onChange={setDeparteDate}
         />
       </div>
-
+      {loading ? (
+        <Loader />
+      ) : (
       <div className={styles.grid}>
       {
         tickets.map((ticket, index) => (
@@ -62,6 +67,7 @@ function App() {
         ))
       }
       </div>
+      )}
     </div>
   )
 }
