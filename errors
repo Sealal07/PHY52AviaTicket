@@ -1,0 +1,6 @@
+Search.jsx:12 
+ GET http://autocomplete.travelpayouts.com/places2?term=%D0%BC%D0%BE&locale=ru&types[]=city net::ERR_BLOCKED_BY_CLIENT
+Search.jsx:12 
+ Uncaught (in promise) TypeError: Failed to fetch
+    at fetchCitis (Search.jsx:12:40)
+    at Search.jsx:23:9
