@@ -7,7 +7,7 @@ function Search({ placeholder, onSelect }){
     
     useEffect(()=>{
         const fetchCitis = async () => {
-            if (inputValue > 1){
+            if (inputValue.length > 1){
                 let apiUrl = `http://autocomplete.travelpayouts.com/places2?term=${inputValue}&locale=ru&types[]=city`;
                 const response = await fetch(apiUrl);
                 if (response.ok) {
@@ -16,7 +16,7 @@ function Search({ placeholder, onSelect }){
                 }
                
               }
-            else if (inputValue <= 1){
+            else if (inputValue.length <= 1){
                 setCitis([]);
             }
         }
